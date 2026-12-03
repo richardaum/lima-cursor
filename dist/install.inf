@@ -1,0 +1,84 @@
+; Lima - cursor scheme (original design)
+[Version]
+signature="$CHICAGO$"
+Provider=%ProviderName%
+
+[DefaultInstall]
+CopyFiles = Scheme.Cur
+AddReg    = Scheme.Reg
+
+[DefaultInstall.NT]
+CopyFiles = Scheme.Cur
+AddReg    = Scheme.Reg
+
+[DestinationDirs]
+Scheme.Cur = 10,"%CUR_DIR%"
+
+[Scheme.Reg]
+HKCU,"Control Panel\Cursors\Schemes","%SCHEME_NAME%",,"%10%\%CUR_DIR%\%pointer%,%10%\%CUR_DIR%\%help%,%10%\%CUR_DIR%\%work%,%10%\%CUR_DIR%\%busy%,%10%\%CUR_DIR%\%cross%,%10%\%CUR_DIR%\%text%,%10%\%CUR_DIR%\%hand%,%10%\%CUR_DIR%\%unavailable%,%10%\%CUR_DIR%\%vert%,%10%\%CUR_DIR%\%horz%,%10%\%CUR_DIR%\%dgn1%,%10%\%CUR_DIR%\%dgn2%,%10%\%CUR_DIR%\%move%,%10%\%CUR_DIR%\%alternate%,%10%\%CUR_DIR%\%link%,%10%\%CUR_DIR%\%pin%,%10%\%CUR_DIR%\%person%"
+
+[Scheme.Cur]
+normal.cur
+help.ani
+working.ani
+busy.ani
+precision.cur
+text.cur
+handwriting.ani
+unavailable.ani
+vertical.cur
+horizontal.cur
+split-horizontal.cur
+diagonal1.cur
+diagonal2.cur
+move.cur
+alternate.cur
+link.ani
+location.ani
+person.ani
+
+[SourceDisksNames]
+1="Lima cursors"
+
+[SourceDisksFiles]
+normal.cur=1
+help.ani=1
+working.ani=1
+busy.ani=1
+precision.cur=1
+text.cur=1
+handwriting.ani=1
+unavailable.ani=1
+vertical.cur=1
+horizontal.cur=1
+split-horizontal.cur=1
+diagonal1.cur=1
+diagonal2.cur=1
+move.cur=1
+alternate.cur=1
+link.ani=1
+location.ani=1
+person.ani=1
+
+[Strings]
+ProviderName="Lima"
+CUR_DIR="Cursors\Lima"
+SCHEME_NAME="Lima"
+pointer="normal.cur"
+help="help.ani"
+work="working.ani"
+busy="busy.ani"
+cross="precision.cur"
+text="text.cur"
+hand="handwriting.ani"
+unavailable="unavailable.ani"
+vert="vertical.cur"
+horz="split-horizontal.cur"
+dgn1="diagonal1.cur"
+dgn2="diagonal2.cur"
+move="move.cur"
+alternate="alternate.cur"
+link="link.ani"
+pin="location.ani"
+person="person.ani"
+
