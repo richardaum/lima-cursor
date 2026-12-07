@@ -14,4 +14,4 @@ max-args = 8
 
 [tool.ruff.lint.per-file-ignores]
 "generator/lima.py" = ["E501", "E731", "B905", "SIM115"]
-"click-effect/click-sparks.py" = ["SIM105"]
+"click-effect/click-sparks.py" = ["SIM105", "B905"]
