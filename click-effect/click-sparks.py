@@ -121,7 +121,12 @@ def burst(x, y, color):
     step()
 
 
-state = {'l': False, 'r': False}
+state = {'l': None, 'r': None}   # None = released, else {'pos': press position, 'drag': bool}
+
+
+def drag_threshold():
+    """Same movement Windows itself uses to decide that a press became a drag."""
+    return (user32.GetSystemMetrics(68) // 2 or 2, user32.GetSystemMetrics(69) // 2 or 2)  # SM_CXDRAG / SM_CYDRAG
 
 
 def poll():
@@ -130,10 +135,18 @@ def poll():
         return
     for key, vk, color in (('l', VK_LBUTTON, LIME), ('r', VK_RBUTTON, ORANGE)):
         now = down(vk)
-        if now and not state[key]:
+        st = state[key]
+        if now and st is None:
+            state[key] = {'pos': cursor_pos(), 'drag': False}
+        elif now and not st['drag']:
             x, y = cursor_pos()
-            burst(x, y, color)
-        state[key] = now
+            dx, dy = drag_threshold()
+            if abs(x - st['pos'][0]) > dx or abs(y - st['pos'][1]) > dy:
+                st['drag'] = True                      # moved while held -> drag, no sparks
+        elif not now and st is not None:
+            state[key] = None
+            if not st['drag']:                         # plain click: sparks at the press point
+                burst(st['pos'][0], st['pos'][1], color)
     root.after(8, poll)
 
 
